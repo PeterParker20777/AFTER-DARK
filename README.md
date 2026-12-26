@@ -139,8 +139,3 @@ Online play is removed for now; everything runs on one device.
 **Tests.** Sort order is checked against the smallest-first rule, and timers are checked for expiry, auto-hide, and cleanup. Rule-level tests were updated to match.
 
 **Not yet checked on a real screen.** The layout was verified in a DOM test, not in a browser on a phone. Please confirm the sequence tiles and timers look right.
-
-## V2.2 — Button fixes
-- **ELIMINATE (kill) button** used a `button-danger` class that had no style, so it showed as the browser's default white button. It now has a red style.
-- **Buttons without a variant** get a dark surface instead of the browser default.
-- **+ ADD PLAYER** and the **×** remove buttons now have an explicit border and hover state.
