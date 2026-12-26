@@ -1,0 +1,56 @@
+// AFTER DARK — service worker.
+// Strategy: NETWORK-FIRST for app files so deployments are picked up immediately,
+// with the cache as an offline fallback. Old caches are removed on activate.
+const CACHE = "after-dark-v20";
+const CORE = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./css/main.css",
+  "./css/components.css",
+  "./css/animations.css",
+  "./css/games.css",
+  "./css/v14.css",
+  "./js/bundle.js",
+  "./js/app.js",
+  "./js/storage.js",
+  "./js/i18n.js",
+  "./js/audio.js",
+  "./js/games/crime-generator.js",
+  "./js/games/crime-scene.js",
+  "./js/games/traitor-engine.js",
+  "./js/games/traitor.js",
+  "./assets/logo/after-dark-logo.png",
+  "./assets/logo/after-dark-icon.png",
+  "./assets/icons/favicon.svg",
+  "./assets/icons/icon-192.png",
+  "./assets/icons/icon-512.png"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", event => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
+  event.respondWith(
+    fetch(event.request)
+      .then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request).then(cached => cached || caches.match("./index.html")))
+  );
+});

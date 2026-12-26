@@ -1,0 +1,79 @@
+/* AFTER DARK V1.4 — additions: sound toggle state, profile, scoreboard, pass-device and confirm screens */
+.game-card:focus-visible,.game-card:focus{outline:2px solid #ff304f;outline-offset:4px}
+.icon-button[aria-pressed="false"]{opacity:.7}
+.icon-button:focus-visible,.language-button:focus-visible,.avatar-button:focus-visible,.button:focus-visible,.vote-option:focus-visible,.crime-action:focus-visible,.crime-back:focus-visible{outline:2px solid #ff304f;outline-offset:3px}
+.pass-screen{margin-top:4px}
+.confirm-box{margin:18px auto 0;max-width:380px;padding:18px;border:1px solid #6a2935;background:#0e0c11}
+.confirm-box small{display:block;font-size:8px;letter-spacing:2px;color:#c78a93}
+.confirm-box strong{display:block;margin-top:8px;font-size:18px}
+.score-card{max-width:720px;margin:0 auto 16px;padding:24px 26px;background:#111015;border:1px solid #332b34}
+.score-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}
+.score-table th{text-align:start;font-size:8px;letter-spacing:1.5px;color:#8f8791;padding:8px 6px;border-bottom:1px solid #2e2831;font-weight:700}
+.score-table td{padding:10px 6px;border-bottom:1px solid #221e25;color:#d9d3da}
+.score-table td b{color:#fff}
+.score-note{font-size:10px;color:#8f8791;margin:12px 0 0;line-height:1.7}
+.profile-level{display:flex;justify-content:space-between;gap:10px;font-size:10px;letter-spacing:1.5px;color:#d47b85;margin-bottom:14px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.profile-stat{background:#0d0c11;border:1px solid #332d36;padding:11px;display:flex;flex-direction:column;gap:6px}
+.profile-stat small{font-size:7px;letter-spacing:1.2px;color:#8f8791}
+.profile-stat strong{font-size:18px}
+.profile-h{font-size:9px;letter-spacing:2px;color:#d47b85;margin:18px 0 8px}
+.crew-chips{display:flex;flex-wrap:wrap;gap:6px}
+.crew-chips span{font-size:11px;border:1px solid #3a2f38;padding:5px 9px;color:#d9d3da;background:#0d0c11}
+.match-list{list-style:none;padding:0;margin:0;max-height:220px;overflow:auto}
+.match-row{display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px;align-items:center;padding:9px 10px;border-bottom:1px solid #221e25;font-size:11px;color:#d9d3da}
+.match-row small{grid-column:1/-1;font-size:9px;color:#7e7782}
+.match-row.won span:nth-child(2){color:#76d4a0}
+.match-row.lost span:nth-child(2){color:#f06b78}
+.match-empty,.profile-note{font-size:11px;color:#8f8791;line-height:1.7}
+.profile-note{margin-top:14px}
+body[dir=rtl] .match-row{direction:rtl}
+@media(max-width:700px){.profile-grid{grid-template-columns:1fr 1fr}.score-table{font-size:10px}.score-table th:nth-child(2),.score-table td:nth-child(2){display:none}}
+
+/* ---- THE TRAITOR: tasks, feedback and tension (V2.1) ---- */
+.task-stage{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;width:100%;max-width:560px;margin:0 auto}
+.task-kicker{font-size:11px;letter-spacing:3px;color:#ff5c72;font-weight:700}
+.task-title{font-size:clamp(26px,6vw,40px);margin:0;letter-spacing:1px;font-weight:900;color:#f5f5f7}
+.task-sub{margin:0;color:#b9b2bb;font-size:14px;min-height:22px;transition:color .2s}
+.task-sub.task-msg{color:#ff7a8a;font-weight:700;animation:shake .35s}
+.task-slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.task-slot{width:64px;height:64px;border:2px solid #3a2f38;border-radius:12px;display:grid;place-items:center;font-size:30px;color:#fff;background:#110f14;transition:transform .2s,border-color .2s}
+.task-slot.shown{border-color:#ff304f;box-shadow:0 0 22px rgba(255,48,79,.35);animation:pulseGlow 1.2s ease-in-out infinite}
+.task-slot.filled{border-color:#ff304f;background:#2a0f17;transform:scale(1.05)}
+.task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;margin-top:6px}
+.task-grid.sort{grid-template-columns:repeat(5,1fr)}
+.task-tile{aspect-ratio:1/1;min-height:64px;border:1px solid #3a2f38;border-radius:14px;background:linear-gradient(160deg,#1a161d,#0f0d12);color:#fff;font-size:24px;font-weight:800;cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s}
+.task-tile:hover:not(:disabled){border-color:#ff304f;transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,48,79,.25)}
+.task-tile:active:not(:disabled){transform:scale(.96)}
+.task-tile.done{opacity:.25;cursor:default;border-style:dashed}
+.task-tile.tap-ok{animation:tapOk .45s ease}
+.task-tile.tap-bad{animation:tapBad .45s ease;border-color:#ff304f}
+.task-timer{width:100%;max-width:420px;display:flex;align-items:center;gap:12px}
+.task-timer span{font-size:22px;font-weight:900;color:#ff5c72;min-width:34px;font-variant-numeric:tabular-nums}
+.task-bar{flex:1;height:8px;border-radius:99px;background:#221d25;overflow:hidden}
+.task-bar i{display:block;height:100%;background:linear-gradient(90deg,#d9233f,#ff7a8a);border-radius:99px;transition:width .1s linear}
+.taskprog{height:6px;border-radius:99px;background:#221d25;overflow:hidden;margin:10px auto;max-width:520px}
+.taskprog i{display:block;height:100%;background:linear-gradient(90deg,#d9233f,#ffb3bd);transition:width .4s ease}
+.body-alert{margin:12px auto;max-width:520px;padding:10px 14px;border:1px solid #ff304f;color:#ffd6dc;background:rgba(255,48,79,.12);border-radius:10px;font-weight:800;letter-spacing:1px;animation:pulseGlow 1s ease-in-out infinite}
+.alarm-band{width:100%;text-align:center;padding:10px;font-weight:900;letter-spacing:6px;color:#fff;background:linear-gradient(90deg,#8e1424,#ff304f,#8e1424);background-size:200% 100%;animation:alarmSweep 1.6s linear infinite;border-radius:8px;margin-bottom:6px}
+@keyframes tapOk{0%{box-shadow:0 0 0 0 rgba(80,230,140,.9);border-color:#50e68c}100%{box-shadow:0 0 0 22px rgba(80,230,140,0);border-color:#3a2f38}}
+@keyframes tapBad{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,48,79,.0)}50%{box-shadow:0 0 22px 2px rgba(255,48,79,.35)}}
+@keyframes alarmSweep{0%{background-position:0 0}100%{background-position:200% 0}}
+@media(max-width:520px){.task-grid{gap:8px}.task-grid.sort{gap:6px}.task-tile{font-size:20px;min-height:52px}.task-slot{width:54px;height:54px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){.task-tile,.task-slot,.body-alert,.alarm-band{animation:none!important}}
+
+/* ---- V2.2: every button has a visible style (no unstyled white buttons) ---- */
+/* Kill / danger action used by THE TRAITOR. Was missing, so it fell back to the browser's white default. */
+.button-danger{background:linear-gradient(110deg,#ff2b4a,#8e1424);color:#fff;box-shadow:0 9px 28px rgba(255,48,79,.35);border:0}
+.button-danger:hover{filter:brightness(1.12)}
+/* Any .button without a variant gets a dark surface instead of the browser default. */
+.button:not(.button-primary):not(.button-ghost):not(.button-danger){background:#221d26;color:#f5f5f7;border:1px solid #4a4150}
+/* "+ ADD PLAYER" and other text buttons: make them clearly clickable. */
+.text-button{background:transparent;color:#ff7a8a;border:1px solid #6a2935;border-radius:7px;padding:10px 14px;font-weight:800;letter-spacing:1px;cursor:pointer;transition:background .2s,border-color .2s}
+.text-button:hover{background:#2a1119;border-color:#ff304f}
+.text-button:disabled{opacity:.4;cursor:not-allowed}
+/* Small remove (×) buttons in the player list */
+.remove-player{width:34px;height:34px;border-radius:7px;border:1px solid #6a2935;background:#1a1218;color:#ff7a8a;font-size:18px;cursor:pointer}
+.remove-player:hover{background:#2a1119;border-color:#ff304f}
