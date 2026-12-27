@@ -73,3 +73,20 @@ export function getStats() {
     history: matches.slice(0, 10)
   };
 }
+
+// Team points earned in one game (sum of every player's points in that game's matches).
+export function pointsForGame(gameId) {
+  return loadMatches().filter(m => m.game === gameId).reduce((sum, m) => sum + (Number(m.points) || 0), 0);
+}
+
+// Per-player points: one row per player, with points per game and a total.
+export function playerTotals() {
+  const rows = new Map();
+  loadMatches().forEach(m => (m.scores || []).forEach(x => {
+    const row = rows.get(x.name) || { name: x.name, total: 0, games: {} };
+    row.total += Number(x.points) || 0;
+    row.games[m.game] = (row.games[m.game] || 0) + (Number(x.points) || 0);
+    rows.set(x.name, row);
+  }));
+  return [...rows.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+}

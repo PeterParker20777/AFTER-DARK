@@ -1,7 +1,7 @@
 // AFTER DARK — service worker.
 // Strategy: NETWORK-FIRST for app files so deployments are picked up immediately,
 // with the cache as an offline fallback. Old caches are removed on activate.
-const CACHE = "after-dark-v20";
+const CACHE = "after-dark-v21";
 const CORE = [
   "./",
   "./index.html",

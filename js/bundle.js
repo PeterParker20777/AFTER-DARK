@@ -5,10 +5,10 @@
 var M_i18n = (function () {
 const translations = {
 en: {
-eyebrow:"THE NIGHT IS YOURS",heroLine1:"SOME SECRETS",heroLine2:"SHOULD STAY",heroLine3:"BURIED.",heroDescription:"Gather your crew. Question everything. Trust no one. Your next unforgettable game night starts here.",startPlaying:"START PLAYING",howItWorks:"HOW IT WORKS",playersPerGame:"PLAYERS PER GAME",sharedDevice:"SHARED DEVICE",waysToPlay:"WAYS TO PLAY",chooseYourGame:"CHOOSE YOUR GAME",gameLibrary:"THE GAME LIBRARY",libraryNote:"MORE THAN A GAME. A NIGHT TO REMEMBER.",investigation:"INVESTIGATION",crimeScene:"CRIME SCENE",crimeDesc:"A crime. A room full of suspects. One truth buried in their stories.",comingSoon:"COMING SOON",playNow:"PLAY NOW",inDevelopment:"IN DEVELOPMENT",deception:"DECEPTION",theTraitor:"THE TRAITOR",traitorDesc:"Work as a team. Find the one who is quietly working against you.",socialDeduction:"SOCIAL DEDUCTION",undercover:"UNDERCOVER",undercoverDesc:"Everyone knows the secret. Except the one person trying to blend in.",puzzle:"PUZZLE / CO-OP",escapeRoom:"ESCAPE ROOM",escapeDesc:"Crack the clues, unlock the doors, and get out before time runs out.",planned:"PLANNED",psychological:"PSYCHOLOGICAL",theUnknown:"THE UNKNOWN",unknownDesc:"A branching nightmare where every decision changes the story.",survival:"SURVIVAL / STRATEGY",lastSurvivor:"LAST SURVIVOR",survivorDesc:"Limited resources. Impossible choices. How far will you go to survive?",competition:"COMPETITION",finalChallenge:"THE FINAL CHALLENGE",challengeDesc:"Fast rounds testing memory, reflexes, creativity, and nerve.",strategy:"STRATEGY / BLUFF",doubleAgent:"DOUBLE AGENT",agentDesc:"Secret alliances, hidden objectives, and a final twist nobody saw coming.",yourCrew:"YOUR CREW",assembleCrew:"ASSEMBLE YOUR CREW",crewNote:"ONE DEVICE. EVERYONE IN.",gameNightStarts:"GAME NIGHT STARTS HERE.",setupDescription:"Add your players, choose a game, and pass the device around. Your next story is one tap away.",players:"PLAYERS",device:"DEVICE",stories:"STORIES",playerNames:"PLAYER NAMES",playerHint:"Add 4 to 8 players to create a session.",playerPlaceholder:"Player",player:"Player",addPlayer:"ADD PLAYER",removePlayer:"Remove player",createSession:"START GAME",duplicateNames:"Each player needs a unique name.",simpleToStart:"SIMPLE TO START",oneDeviceBigNight:"ONE DEVICE. BIG NIGHT.",stepOneTitle:"GATHER YOUR CREW",stepOneDesc:"Add 4–8 names. No accounts, no downloads, no hassle.",stepTwoTitle:"PICK YOUR NIGHT",stepTwoDesc:"Choose a game and let the experience set the scene.",stepThreeTitle:"PASS. PLAY. REPEAT.",stepThreeDesc:"Keep secrets hidden, make your moves, and reveal the truth.",footerLine:"MADE FOR THE NIGHTS YOU WON'T FORGET.",sessionCreated:"SESSION CREATED",nightBegins:"YOUR NIGHT BEGINS.",sessionDescription:"Your player list is saved on this device. The investigation is ready to begin.",sessionId:"SESSION ID",playersLabel:"PLAYERS",foundationNotice:"Foundation build: session setup and local player storage are ready. Game modules are being built in the next phase.",localProfile:"LOCAL PROFILE",savedPlayers:"Saved players",sessionsCreated:"Sessions created",gameComingSoon:"This game is listed in the library but its playable game module is not part of Foundation V1 yet.",soundOn:"Sound enabled",soundOff:"Sound muted",inDevelopmentNotice:"This game is in development. Its playable module will be added in a future release.",devEyebrow:"IN DEVELOPMENT",closeLabel:"Close",profileTitle:"PLAYER PROFILE",profileLevel:"LEVEL",profileXp:"XP",profileGames:"GAMES PLAYED",profileSolved:"CASES SOLVED",profileFailed:"CASES LOST",profileStreak:"WIN STREAK",profileBest:"BEST STREAK",profileCrew:"SAVED CREW",profileHistory:"MATCH HISTORY",profileEmpty:"No matches yet. Play CRIME SCENE to start your record.",profileNoCrew:"No crew saved yet.",resultSolved:"SOLVED",resultLost:"NOT SOLVED",profileSessions:"Sessions created",profileSavedPlayers:"Saved players",profileLocalNote:"Stored on this device only."
+eyebrow:"THE NIGHT IS YOURS",heroLine1:"SOME SECRETS",heroLine2:"SHOULD STAY",heroLine3:"BURIED.",heroDescription:"Gather your crew. Question everything. Trust no one. Your next unforgettable game night starts here.",startPlaying:"START PLAYING",howItWorks:"HOW IT WORKS",playersPerGame:"PLAYERS PER GAME",sharedDevice:"SHARED DEVICE",waysToPlay:"WAYS TO PLAY",chooseYourGame:"CHOOSE YOUR GAME",gameLibrary:"THE GAME LIBRARY",libraryNote:"MORE THAN A GAME. A NIGHT TO REMEMBER.",investigation:"INVESTIGATION",crimeScene:"CRIME SCENE",crimeDesc:"A crime. A room full of suspects. One truth buried in their stories.",comingSoon:"COMING SOON",playNow:"PLAY NOW",inDevelopment:"IN DEVELOPMENT",deception:"DECEPTION",theTraitor:"THE TRAITOR",traitorDesc:"Work as a team. Find the one who is quietly working against you.",socialDeduction:"SOCIAL DEDUCTION",undercover:"UNDERCOVER",undercoverDesc:"Everyone knows the secret. Except the one person trying to blend in.",puzzle:"PUZZLE / CO-OP",escapeRoom:"ESCAPE ROOM",escapeDesc:"Crack the clues, unlock the doors, and get out before time runs out.",planned:"PLANNED",psychological:"PSYCHOLOGICAL",theUnknown:"THE UNKNOWN",unknownDesc:"A branching nightmare where every decision changes the story.",survival:"SURVIVAL / STRATEGY",lastSurvivor:"LAST SURVIVOR",survivorDesc:"Limited resources. Impossible choices. How far will you go to survive?",competition:"COMPETITION",finalChallenge:"THE FINAL CHALLENGE",challengeDesc:"Fast rounds testing memory, reflexes, creativity, and nerve.",strategy:"STRATEGY / BLUFF",doubleAgent:"DOUBLE AGENT",agentDesc:"Secret alliances, hidden objectives, and a final twist nobody saw coming.",yourCrew:"YOUR CREW",assembleCrew:"ASSEMBLE YOUR CREW",crewNote:"ONE DEVICE. EVERYONE IN.",gameNightStarts:"GAME NIGHT STARTS HERE.",setupDescription:"Add your players, choose a game, and pass the device around. Your next story is one tap away.",players:"PLAYERS",device:"DEVICE",stories:"STORIES",playerNames:"PLAYER NAMES",playerHint:"Add 4 to 8 players to create a session.",playerPlaceholder:"Player",player:"Player",addPlayer:"ADD PLAYER",removePlayer:"Remove player",createSession:"START GAME",duplicateNames:"Each player needs a unique name.",simpleToStart:"SIMPLE TO START",oneDeviceBigNight:"ONE DEVICE. BIG NIGHT.",stepOneTitle:"GATHER YOUR CREW",stepOneDesc:"Add 4–8 names. No accounts, no downloads, no hassle.",stepTwoTitle:"PICK YOUR NIGHT",stepTwoDesc:"Choose a game and let the experience set the scene.",stepThreeTitle:"PASS. PLAY. REPEAT.",stepThreeDesc:"Keep secrets hidden, make your moves, and reveal the truth.",footerLine:"MADE FOR THE NIGHTS YOU WON'T FORGET.",sessionCreated:"SESSION CREATED",nightBegins:"YOUR NIGHT BEGINS.",sessionDescription:"Your player list is saved on this device. The investigation is ready to begin.",sessionId:"SESSION ID",playersLabel:"PLAYERS",foundationNotice:"Foundation build: session setup and local player storage are ready. Game modules are being built in the next phase.",localProfile:"LOCAL PROFILE",savedPlayers:"Saved players",sessionsCreated:"Sessions created",gameComingSoon:"This game is listed in the library but its playable game module is not part of Foundation V1 yet.",soundOn:"Sound enabled",soundOff:"Sound muted",inDevelopmentNotice:"This game is in development. Its playable module will be added in a future release.",devEyebrow:"IN DEVELOPMENT",closeLabel:"Close",profileTitle:"PLAYER PROFILE",profileLevel:"LEVEL",profileXp:"XP",profileGames:"GAMES PLAYED",profileSolved:"CASES SOLVED",profileFailed:"CASES LOST",profileStreak:"WIN STREAK",profileBest:"BEST STREAK",profileCrew:"SAVED CREW",profileHistory:"MATCH HISTORY",profileEmpty:"No matches yet. Play CRIME SCENE to start your record.",profileNoCrew:"No crew saved yet.",resultSolved:"SOLVED",resultLost:"NOT SOLVED",profileSessions:"Sessions created",profileSavedPlayers:"Saved players",profileLocalNote:"Stored on this device only.",locked:"LOCKED",unlockNeed:"Your team needs {n} points from {game} to unlock this game.",unlockProgress:"TEAM POINTS",levelLabel:"LEVEL",profileTeamPoints:"TEAM POINTS",profilePlayerPoints:"PLAYER POINTS",profileTotal:"TOTAL",profileNoPoints:"No points yet. Play to earn team points.",profileUnlockStatus:"Unlocked games",profileUnlockNone:"Earn points to unlock the next game."
 },
 ar: {
-eyebrow:"الليلة لسه في أولها",heroLine1:"في أسرار",heroLine2:"الأفضل إنها",heroLine3:"تفضل مدفونة.",heroDescription:"اجمع أصحابك. شكّك في كل حاجة. متثقش في حد. ليلة لعب مش هتتنسي بتبدأ من هنا.",startPlaying:"ابدأ اللعب",howItWorks:"طريقة اللعب",playersPerGame:"لاعبين في اللعبة",sharedDevice:"جهاز واحد",waysToPlay:"طرق لا نهائية",chooseYourGame:"اختار لعبتك",gameLibrary:"مكتبة الألعاب",libraryNote:"أكتر من مجرد لعبة. ليلة تتحكي.",investigation:"تحقيقات",crimeScene:"مسرح الجريمة",crimeDesc:"جريمة، ومجموعة مشتبه فيهم، وحقيقة مستخبية وسط رواياتهم.",comingSoon:"قريبًا",playNow:"العب الآن",inDevelopment:"قيد التطوير",deception:"خداع",theTraitor:"الخائن",traitorDesc:"اشتغلوا كفريق واكتشفوا الشخص اللي بيشتغل ضدكم في الخفاء.",socialDeduction:"استنتاج اجتماعي",undercover:"العميل المتخفي",undercoverDesc:"الكل عارف السر، ما عدا شخص واحد بيحاول يندمج وسطكم.",puzzle:"ألغاز وتعاون",escapeRoom:"غرفة الهروب",escapeDesc:"حلوا الأدلة وافتحوا الأبواب واخرجوا قبل ما الوقت يخلص.",planned:"ضمن الخطة",psychological:"رعب نفسي",theUnknown:"المجهول",unknownDesc:"كابوس متشعب، كل قرار فيه بيغير مسار القصة.",survival:"نجاة واستراتيجية",lastSurvivor:"آخر الناجين",survivorDesc:"موارد محدودة وقرارات مستحيلة. مستعدين تعملوا إيه عشان تنجوا؟",competition:"منافسة",finalChallenge:"التحدي الأخير",challengeDesc:"جولات سريعة تختبر الذاكرة وسرعة البديهة والإبداع والأعصاب.",strategy:"استراتيجية وخداع",doubleAgent:"العميل المزدوج",agentDesc:"تحالفات سرية وأهداف مخفية ومفاجأة أخيرة محدش متوقعها.",yourCrew:"فريقك",assembleCrew:"جمّع أصحابك",crewNote:"موبايل واحد. الكل يشارك.",gameNightStarts:"ليلة اللعب بتبدأ من هنا.",setupDescription:"ضيف أسماء اللاعبين، اختاروا لعبة، ومرروا الموبايل بينكم. حكايتكم الجاية على بُعد ضغطة.",players:"لاعبين",device:"جهاز",stories:"حكايات",playerNames:"أسماء اللاعبين",playerHint:"ضيف من 4 لـ 8 لاعبين لإنشاء جلسة.",playerPlaceholder:"اللاعب",player:"اللاعب",addPlayer:"إضافة لاعب",removePlayer:"حذف اللاعب",createSession:"ابدأ اللعبة",duplicateNames:"كل لاعب لازم يكون له اسم مختلف.",simpleToStart:"سهل تبدأ",oneDeviceBigNight:"جهاز واحد. ليلة كبيرة.",stepOneTitle:"اجمع أصحابك",stepOneDesc:"ضيف من 4 لـ 8 أسماء. من غير حسابات أو تحميلات أو تعقيد.",stepTwoTitle:"اختاروا اللعبة",stepTwoDesc:"اختاروا لعبة وسيبوا التجربة تبدأ.",stepThreeTitle:"مرّر. العب. كرر.",stepThreeDesc:"خبّوا الأسرار، خدوا قراراتكم، واكشفوا الحقيقة.",footerLine:"اتعملت لليالي اللي مش هتنسوها.",sessionCreated:"تم إنشاء الجلسة",nightBegins:"ليلتكم بدأت.",sessionDescription:"قائمة اللاعبين اتحفظت على الجهاز ده. التحقيق جاهز يبدأ.",sessionId:"رقم الجلسة",playersLabel:"اللاعبين",foundationNotice:"دي نسخة التأسيس: إعداد الجلسات وحفظ اللاعبين محليًا جاهزين. ألعاب المرحلة التالية قيد التطوير.",localProfile:"الملف المحلي",savedPlayers:"عدد اللاعبين المحفوظين",sessionsCreated:"الجلسات المنشأة",gameComingSoon:"اللعبة موجودة في المكتبة، لكن نسخة التأسيس لسه مش بتحتوي على وحدة اللعب الخاصة بيها.",soundOn:"الصوت مفعّل",soundOff:"الصوت مكتوم",inDevelopmentNotice:"اللعبة دي قيد التطوير. وحدة اللعب بتاعتها هتتضاف في إصدار جاي.",devEyebrow:"قيد التطوير",closeLabel:"إغلاق",profileTitle:"ملف اللاعب",profileLevel:"المستوى",profileXp:"الخبرة",profileGames:"الألعاب اللي اتلعبت",profileSolved:"قضايا اتحلت",profileFailed:"قضايا مخستش فيها",profileStreak:"سلسلة الانتصارات",profileBest:"أفضل سلسلة",profileCrew:"الفريق المحفوظ",profileHistory:"سجل المباريات",profileEmpty:"لسه مفيش مباريات. العبوا مسرح الجريمة عشان تبدأوا السجل.",profileNoCrew:"لسه مفيش فريق محفوظ.",resultSolved:"اتحلت",resultLost:"مش اتحلت",profileSessions:"الجلسات المنشأة",profileSavedPlayers:"اللاعبين المحفوظين",profileLocalNote:"محفوظ على الجهاز ده بس."
+eyebrow:"الليلة لسه في أولها",heroLine1:"في أسرار",heroLine2:"الأفضل إنها",heroLine3:"تفضل مدفونة.",heroDescription:"اجمع أصحابك. شكّك في كل حاجة. متثقش في حد. ليلة لعب مش هتتنسي بتبدأ من هنا.",startPlaying:"ابدأ اللعب",howItWorks:"طريقة اللعب",playersPerGame:"لاعبين في اللعبة",sharedDevice:"جهاز واحد",waysToPlay:"طرق لا نهائية",chooseYourGame:"اختار لعبتك",gameLibrary:"مكتبة الألعاب",libraryNote:"أكتر من مجرد لعبة. ليلة تتحكي.",investigation:"تحقيقات",crimeScene:"مسرح الجريمة",crimeDesc:"جريمة، ومجموعة مشتبه فيهم، وحقيقة مستخبية وسط رواياتهم.",comingSoon:"قريبًا",playNow:"العب الآن",inDevelopment:"قيد التطوير",deception:"خداع",theTraitor:"الخائن",traitorDesc:"اشتغلوا كفريق واكتشفوا الشخص اللي بيشتغل ضدكم في الخفاء.",socialDeduction:"استنتاج اجتماعي",undercover:"العميل المتخفي",undercoverDesc:"الكل عارف السر، ما عدا شخص واحد بيحاول يندمج وسطكم.",puzzle:"ألغاز وتعاون",escapeRoom:"غرفة الهروب",escapeDesc:"حلوا الأدلة وافتحوا الأبواب واخرجوا قبل ما الوقت يخلص.",planned:"ضمن الخطة",psychological:"رعب نفسي",theUnknown:"المجهول",unknownDesc:"كابوس متشعب، كل قرار فيه بيغير مسار القصة.",survival:"نجاة واستراتيجية",lastSurvivor:"آخر الناجين",survivorDesc:"موارد محدودة وقرارات مستحيلة. مستعدين تعملوا إيه عشان تنجوا؟",competition:"منافسة",finalChallenge:"التحدي الأخير",challengeDesc:"جولات سريعة تختبر الذاكرة وسرعة البديهة والإبداع والأعصاب.",strategy:"استراتيجية وخداع",doubleAgent:"العميل المزدوج",agentDesc:"تحالفات سرية وأهداف مخفية ومفاجأة أخيرة محدش متوقعها.",yourCrew:"فريقك",assembleCrew:"جمّع أصحابك",crewNote:"موبايل واحد. الكل يشارك.",gameNightStarts:"ليلة اللعب بتبدأ من هنا.",setupDescription:"ضيف أسماء اللاعبين، اختاروا لعبة، ومرروا الموبايل بينكم. حكايتكم الجاية على بُعد ضغطة.",players:"لاعبين",device:"جهاز",stories:"حكايات",playerNames:"أسماء اللاعبين",playerHint:"ضيف من 4 لـ 8 لاعبين لإنشاء جلسة.",playerPlaceholder:"اللاعب",player:"اللاعب",addPlayer:"إضافة لاعب",removePlayer:"حذف اللاعب",createSession:"ابدأ اللعبة",duplicateNames:"كل لاعب لازم يكون له اسم مختلف.",simpleToStart:"سهل تبدأ",oneDeviceBigNight:"جهاز واحد. ليلة كبيرة.",stepOneTitle:"اجمع أصحابك",stepOneDesc:"ضيف من 4 لـ 8 أسماء. من غير حسابات أو تحميلات أو تعقيد.",stepTwoTitle:"اختاروا اللعبة",stepTwoDesc:"اختاروا لعبة وسيبوا التجربة تبدأ.",stepThreeTitle:"مرّر. العب. كرر.",stepThreeDesc:"خبّوا الأسرار، خدوا قراراتكم، واكشفوا الحقيقة.",footerLine:"اتعملت لليالي اللي مش هتنسوها.",sessionCreated:"تم إنشاء الجلسة",nightBegins:"ليلتكم بدأت.",sessionDescription:"قائمة اللاعبين اتحفظت على الجهاز ده. التحقيق جاهز يبدأ.",sessionId:"رقم الجلسة",playersLabel:"اللاعبين",foundationNotice:"دي نسخة التأسيس: إعداد الجلسات وحفظ اللاعبين محليًا جاهزين. ألعاب المرحلة التالية قيد التطوير.",localProfile:"الملف المحلي",savedPlayers:"عدد اللاعبين المحفوظين",sessionsCreated:"الجلسات المنشأة",gameComingSoon:"اللعبة موجودة في المكتبة، لكن نسخة التأسيس لسه مش بتحتوي على وحدة اللعب الخاصة بيها.",soundOn:"الصوت مفعّل",soundOff:"الصوت مكتوم",inDevelopmentNotice:"اللعبة دي قيد التطوير. وحدة اللعب بتاعتها هتتضاف في إصدار جاي.",devEyebrow:"قيد التطوير",closeLabel:"إغلاق",profileTitle:"ملف اللاعب",profileLevel:"المستوى",profileXp:"الخبرة",profileGames:"الألعاب اللي اتلعبت",profileSolved:"قضايا اتحلت",profileFailed:"قضايا مخستش فيها",profileStreak:"سلسلة الانتصارات",profileBest:"أفضل سلسلة",profileCrew:"الفريق المحفوظ",profileHistory:"سجل المباريات",profileEmpty:"لسه مفيش مباريات. العبوا مسرح الجريمة عشان تبدأوا السجل.",profileNoCrew:"لسه مفيش فريق محفوظ.",resultSolved:"اتحلت",resultLost:"مش اتحلت",profileSessions:"الجلسات المنشأة",profileSavedPlayers:"اللاعبين المحفوظين",profileLocalNote:"محفوظ على الجهاز ده بس.",locked:"مقفولة",unlockNeed:"الفريق محتاج {n} نقطة من {game} عشان يفتح اللعبة دي.",unlockProgress:"نقاط الفريق",levelLabel:"المستوى",profileTeamPoints:"نقاط الفريق",profilePlayerPoints:"نقاط كل لاعب",profileTotal:"الإجمالي",profileNoPoints:"لسه مفيش نقاط. العبوا عشان تجمعوا نقاط الفريق.",profileUnlockStatus:"الألعاب المفتوحة",profileUnlockNone:"اجمعوا نقاط عشان تفتحوا اللعبة اللي بعدها."
 }
 };
 
@@ -164,7 +164,24 @@ function getStats() {
   };
 }
 
-return { initStorage, savePlayers, loadPlayers, saveSession, loadSessions, saveMatch, loadMatches, getStats };
+// Team points earned in one game (sum of every player's points in that game's matches).
+function pointsForGame(gameId) {
+  return loadMatches().filter(m => m.game === gameId).reduce((sum, m) => sum + (Number(m.points) || 0), 0);
+}
+
+// Per-player points: one row per player, with points per game and a total.
+function playerTotals() {
+  const rows = new Map();
+  loadMatches().forEach(m => (m.scores || []).forEach(x => {
+    const row = rows.get(x.name) || { name: x.name, total: 0, games: {} };
+    row.total += Number(x.points) || 0;
+    row.games[m.game] = (row.games[m.game] || 0) + (Number(x.points) || 0);
+    rows.set(x.name, row);
+  }));
+  return [...rows.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+}
+
+return { initStorage, savePlayers, loadPlayers, saveSession, loadSessions, saveMatch, loadMatches, getStats, pointsForGame, playerTotals };
 })();
 // ---- games/crime-generator.js ----
 var M_games_crime_generator = (function () {
@@ -1365,7 +1382,7 @@ return { TRAITOR_ID, startTraitor };
 })();
 // ---- app.js ----
 var M_app = (function () {
-const { initStorage, savePlayers, loadPlayers, saveSession, saveMatch, getStats } = M_storage;
+const { initStorage, savePlayers, loadPlayers, saveSession, saveMatch, getStats, pointsForGame, playerTotals } = M_storage;
 const { translations } = M_i18n;
 const { startCrimeScene, CRIME_SCENE_ID } = M_games_crime_scene;
 const { startTraitor, TRAITOR_ID } = M_games_traitor;
@@ -1384,6 +1401,31 @@ const state = {
 let currentGame = null;
 // Playable games. Anything not listed here shows the IN DEVELOPMENT notice.
 const GAME_LAUNCHERS = { [CRIME_SCENE_ID]: startCrimeScene, [TRAITOR_ID]: startTraitor };
+// Progression: a game unlocks when the team earns enough points in the game before it.
+const GAME_UNLOCKS = { [TRAITOR_ID]: { after: CRIME_SCENE_ID, points: 400 } };
+// Difficulty level shown on each card: more strategy, more intelligence, more pressure.
+const GAME_LEVELS = { [CRIME_SCENE_ID]: 1, [TRAITOR_ID]: 2 };
+
+function unlockInfo(gameId) {
+  const rule = GAME_UNLOCKS[gameId];
+  if (!rule) return { locked: false };
+  const have = pointsForGame(rule.after);
+  return { locked: have < rule.points, have, need: rule.points, after: rule.after };
+}
+
+function refreshCards() {
+  $$(".game-card").forEach(card => {
+    const id = card.dataset.game;
+    const footer = card.querySelector(".game-footer");
+    if (!footer) return;
+    let note = footer.querySelector(".lock-note");
+    if (!note) { note = document.createElement("span"); note.className = "lock-note"; footer.append(note); }
+    const info = unlockInfo(id);
+    card.classList.toggle("locked", !!info.locked);
+    if (info.locked) note.textContent = `🔒 ${info.have} / ${info.need}`;
+    else note.textContent = GAME_LEVELS[id] ? `${t("levelLabel")} ${GAME_LEVELS[id]}` : "";
+  });
+}
 
 // Game id -> translation key used for its title.
 const GAME_TITLE_KEYS = {
@@ -1418,6 +1460,7 @@ function applyLanguage() {
   document.title = rtl ? "AFTER DARK — ألعاب جماعية" : "AFTER DARK — Party Games";
   applySoundUI();
   renderPlayerInputs();
+  refreshCards();
 }
 
 function applySoundUI() {
@@ -1499,6 +1542,8 @@ function closeModal() {
 
 function startGame(gameId = CRIME_SCENE_ID) {
   const names = state.players.map(n => n.trim());
+  const info = unlockInfo(gameId);
+  if (info.locked) return showLocked(gameId, info);
   if (!validPlayers(names)) {
     $("#setup").scrollIntoView({ behavior: "smooth" });
     $("#formMessage").textContent = state.lang === "ar" ? "ضيفوا من 4 لـ 8 أسماء مختلفة، وبعدين اضغطوا ابدأ اللعبة." : "Add 4–8 unique player names, then press Start Game.";
@@ -1526,12 +1571,20 @@ function launchGame(gameId, names) {
     },
     onFinish: match => {
       try { saveMatch({ id: crypto.randomUUID?.() ?? `M-${Date.now()}`, ...match }); } catch { /* storage optional */ }
+      refreshCards();
     }
   });
 }
 
+function showLocked(gameId, info) {
+  const text = t("unlockNeed").replace("{n}", info.need).replace("{game}", t(GAME_TITLE_KEYS[info.after]));
+  showModal({ eyebrow: t("locked"), title: t(GAME_TITLE_KEYS[gameId]), description: `${text}  (${info.have} / ${info.need})` });
+}
+
 function openCard(card) {
   const id = card.dataset.game;
+  const info = unlockInfo(id);
+  if (info.locked) return showLocked(id, info);
   if (GAME_LAUNCHERS[id]) {
     const names = state.players.map(n => n.trim());
     if (!validPlayers(names)) {
@@ -1564,8 +1617,19 @@ function buildProfileHTML() {
   const crewHTML = crew.length
     ? `<div class="crew-chips">${crew.map(n => `<span>${escapeHTML(n)}</span>`).join("")}</div>`
     : `<p class="profile-note">${escapeHTML(t("profileNoCrew"))}</p>`;
+  const teamPoints = pointsForGame(CRIME_SCENE_ID);
+  const unlocked = Object.keys(GAME_UNLOCKS).filter(id => !unlockInfo(id).locked).map(id => t(GAME_TITLE_KEYS[id]));
+  const rows = playerTotals();
+  const pointsTable = rows.length
+    ? `<table class="score-table"><thead><tr><th>${escapeHTML(t("profilePlayerPoints"))}</th><th>${escapeHTML(t(GAME_TITLE_KEYS[CRIME_SCENE_ID]))}</th><th>${escapeHTML(t(GAME_TITLE_KEYS[TRAITOR_ID]))}</th><th>${escapeHTML(t("profileTotal"))}</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td>${escapeHTML(r.name)}</td><td>${r.games[CRIME_SCENE_ID] || 0}</td><td>${r.games[TRAITOR_ID] || 0}</td><td><b>${r.total}</b></td></tr>`).join("")}</tbody></table>`
+    : `<p class="profile-note">${escapeHTML(t("profileNoPoints"))}</p>`;
   return `
     <div class="profile-level"><span>${escapeHTML(t("profileLevel"))} ${s.level}</span><span>${escapeHTML(t("profileXp"))} ${s.xp}</span></div>
+    <h4 class="profile-h">${escapeHTML(t("profileTeamPoints"))}</h4>
+    <div class="profile-grid"><div class="profile-stat"><small>${escapeHTML(t(GAME_TITLE_KEYS[CRIME_SCENE_ID]))}</small><strong>${teamPoints} / ${GAME_UNLOCKS[TRAITOR_ID].points}</strong></div>
+      <div class="profile-stat"><small>${escapeHTML(t("profileUnlockStatus"))}</small><strong>${unlocked.length ? escapeHTML(unlocked.join(", ")) : escapeHTML(t("profileUnlockNone"))}</strong></div></div>
+    <h4 class="profile-h">${escapeHTML(t("profilePlayerPoints"))}</h4>${pointsTable}
     <div class="profile-grid">
       ${stat(t("profileGames"), s.gamesPlayed)}
       ${stat(t("profileSolved"), s.solved)}

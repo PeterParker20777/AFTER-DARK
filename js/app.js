@@ -1,5 +1,5 @@
 // AFTER DARK — application shell: header, lobby, library, profile and game launching.
-import { initStorage, savePlayers, loadPlayers, saveSession, saveMatch, getStats } from "./storage.js";
+import { initStorage, savePlayers, loadPlayers, saveSession, saveMatch, getStats, pointsForGame, playerTotals } from "./storage.js";
 import { translations } from "./i18n.js";
 import { startCrimeScene, CRIME_SCENE_ID } from "./games/crime-scene.js";
 import { startTraitor, TRAITOR_ID } from "./games/traitor.js";
@@ -17,6 +17,31 @@ const state = {
 let currentGame = null;
 // Playable games. Anything not listed here shows the IN DEVELOPMENT notice.
 const GAME_LAUNCHERS = { [CRIME_SCENE_ID]: startCrimeScene, [TRAITOR_ID]: startTraitor };
+// Progression: a game unlocks when the team earns enough points in the game before it.
+const GAME_UNLOCKS = { [TRAITOR_ID]: { after: CRIME_SCENE_ID, points: 400 } };
+// Difficulty level shown on each card: more strategy, more intelligence, more pressure.
+const GAME_LEVELS = { [CRIME_SCENE_ID]: 1, [TRAITOR_ID]: 2 };
+
+function unlockInfo(gameId) {
+  const rule = GAME_UNLOCKS[gameId];
+  if (!rule) return { locked: false };
+  const have = pointsForGame(rule.after);
+  return { locked: have < rule.points, have, need: rule.points, after: rule.after };
+}
+
+function refreshCards() {
+  $$(".game-card").forEach(card => {
+    const id = card.dataset.game;
+    const footer = card.querySelector(".game-footer");
+    if (!footer) return;
+    let note = footer.querySelector(".lock-note");
+    if (!note) { note = document.createElement("span"); note.className = "lock-note"; footer.append(note); }
+    const info = unlockInfo(id);
+    card.classList.toggle("locked", !!info.locked);
+    if (info.locked) note.textContent = `🔒 ${info.have} / ${info.need}`;
+    else note.textContent = GAME_LEVELS[id] ? `${t("levelLabel")} ${GAME_LEVELS[id]}` : "";
+  });
+}
 
 // Game id -> translation key used for its title.
 const GAME_TITLE_KEYS = {
@@ -51,6 +76,7 @@ function applyLanguage() {
   document.title = rtl ? "AFTER DARK — ألعاب جماعية" : "AFTER DARK — Party Games";
   applySoundUI();
   renderPlayerInputs();
+  refreshCards();
 }
 
 function applySoundUI() {
@@ -132,6 +158,8 @@ function closeModal() {
 
 function startGame(gameId = CRIME_SCENE_ID) {
   const names = state.players.map(n => n.trim());
+  const info = unlockInfo(gameId);
+  if (info.locked) return showLocked(gameId, info);
   if (!validPlayers(names)) {
     $("#setup").scrollIntoView({ behavior: "smooth" });
     $("#formMessage").textContent = state.lang === "ar" ? "ضيفوا من 4 لـ 8 أسماء مختلفة، وبعدين اضغطوا ابدأ اللعبة." : "Add 4–8 unique player names, then press Start Game.";
@@ -159,12 +187,20 @@ function launchGame(gameId, names) {
     },
     onFinish: match => {
       try { saveMatch({ id: crypto.randomUUID?.() ?? `M-${Date.now()}`, ...match }); } catch { /* storage optional */ }
+      refreshCards();
     }
   });
 }
 
+function showLocked(gameId, info) {
+  const text = t("unlockNeed").replace("{n}", info.need).replace("{game}", t(GAME_TITLE_KEYS[info.after]));
+  showModal({ eyebrow: t("locked"), title: t(GAME_TITLE_KEYS[gameId]), description: `${text}  (${info.have} / ${info.need})` });
+}
+
 function openCard(card) {
   const id = card.dataset.game;
+  const info = unlockInfo(id);
+  if (info.locked) return showLocked(id, info);
   if (GAME_LAUNCHERS[id]) {
     const names = state.players.map(n => n.trim());
     if (!validPlayers(names)) {
@@ -197,8 +233,19 @@ function buildProfileHTML() {
   const crewHTML = crew.length
     ? `<div class="crew-chips">${crew.map(n => `<span>${escapeHTML(n)}</span>`).join("")}</div>`
     : `<p class="profile-note">${escapeHTML(t("profileNoCrew"))}</p>`;
+  const teamPoints = pointsForGame(CRIME_SCENE_ID);
+  const unlocked = Object.keys(GAME_UNLOCKS).filter(id => !unlockInfo(id).locked).map(id => t(GAME_TITLE_KEYS[id]));
+  const rows = playerTotals();
+  const pointsTable = rows.length
+    ? `<table class="score-table"><thead><tr><th>${escapeHTML(t("profilePlayerPoints"))}</th><th>${escapeHTML(t(GAME_TITLE_KEYS[CRIME_SCENE_ID]))}</th><th>${escapeHTML(t(GAME_TITLE_KEYS[TRAITOR_ID]))}</th><th>${escapeHTML(t("profileTotal"))}</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td>${escapeHTML(r.name)}</td><td>${r.games[CRIME_SCENE_ID] || 0}</td><td>${r.games[TRAITOR_ID] || 0}</td><td><b>${r.total}</b></td></tr>`).join("")}</tbody></table>`
+    : `<p class="profile-note">${escapeHTML(t("profileNoPoints"))}</p>`;
   return `
     <div class="profile-level"><span>${escapeHTML(t("profileLevel"))} ${s.level}</span><span>${escapeHTML(t("profileXp"))} ${s.xp}</span></div>
+    <h4 class="profile-h">${escapeHTML(t("profileTeamPoints"))}</h4>
+    <div class="profile-grid"><div class="profile-stat"><small>${escapeHTML(t(GAME_TITLE_KEYS[CRIME_SCENE_ID]))}</small><strong>${teamPoints} / ${GAME_UNLOCKS[TRAITOR_ID].points}</strong></div>
+      <div class="profile-stat"><small>${escapeHTML(t("profileUnlockStatus"))}</small><strong>${unlocked.length ? escapeHTML(unlocked.join(", ")) : escapeHTML(t("profileUnlockNone"))}</strong></div></div>
+    <h4 class="profile-h">${escapeHTML(t("profilePlayerPoints"))}</h4>${pointsTable}
     <div class="profile-grid">
       ${stat(t("profileGames"), s.gamesPlayed)}
       ${stat(t("profileSolved"), s.solved)}
